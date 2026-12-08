@@ -838,6 +838,11 @@ export const SEED_ROWS: Record<string, EntryRow[]> = {
       "附注": "告警推送样例3"
     }
   ],
+  // 越限事件四模块的镜像由 src/api/temp-exceed-service.ts 落盘，这里仅保留空基线
+  "tempcard": [],
+  "tempevent": [],
+  "eventalert": [],
+  "recheck": [],
   "bundle": [
     {
       "id": 1,

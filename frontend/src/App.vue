@@ -48,6 +48,7 @@ const navModules = [
   { label: "缺陷登记", path: "/defect" },
   { label: "现场拍照", path: "/photo" },
   { label: "温度记录", path: "/temp" },
+  { label: "越限事件中心", path: "/temp-exceed" },
   { label: "振动检测", path: "/vibration" },
   { label: "润滑记录", path: "/lubrication" },
   { label: "清洁记录", path: "/clean" },

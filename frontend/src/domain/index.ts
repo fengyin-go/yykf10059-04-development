@@ -18,6 +18,10 @@ import * as report from './report'
 import * as handover from './handover'
 import * as alert from './alert'
 import * as bundle from './bundle'
+import * as tempcard from './tempcard'
+import * as tempevent from './tempevent'
+import * as eventalert from './eventalert'
+import * as recheck from './recheck'
 
 const DOMAINS = {
   area,
@@ -40,6 +44,10 @@ const DOMAINS = {
   handover,
   alert,
   bundle,
+  tempcard,
+  tempevent,
+  eventalert,
+  recheck,
 }
 
 export function domainFor(key: string) {

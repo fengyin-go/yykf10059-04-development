@@ -171,6 +171,15 @@ export async function saveRows(key: string, rows: EntryRow[]): Promise<void> {
   await persistCache()
 }
 
+/** 同步写穿：更新内存缓存并立即落 localStorage（IndexedDB 由后续异步路径兜底）。 */
+export function saveRowsSync(key: string, rows: EntryRow[]): void {
+  const all = cache ?? readStorage()
+  cache = { ...all, [key]: rows }
+  if (typeof window !== 'undefined' && window.localStorage) {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(cache))
+  }
+}
+
 export async function resetRows(key: string): Promise<EntryRow[]> {
   const rows = clone(SEED_ROWS[key] ?? [])
   await saveRows(key, rows)

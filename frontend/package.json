@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview",
-    "typecheck": "vue-tsc --noEmit"
+    "typecheck": "vue-tsc --noEmit",
+    "test:temp-exceed": "esbuild scripts/temp-exceed-engine.test.ts --bundle --platform=node --format=esm --alias:@=./src --outfile=node_modules/.tmp-engine-test.mjs && node node_modules/.tmp-engine-test.mjs && esbuild scripts/temp-exceed-service.test.ts --bundle --platform=node --format=esm --alias:@=./src --outfile=node_modules/.tmp-service-test.mjs && node node_modules/.tmp-service-test.mjs"
   },
   "dependencies": {
     "vue": "^3.4.21",
